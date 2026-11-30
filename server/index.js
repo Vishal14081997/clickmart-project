@@ -12,6 +12,10 @@ app.use(express.json())
 
 app.use(cors())
 
+app.get("/",()=>{
+    console.log("server okk");
+})
+
 app.use("/auth", authRoute);
 app.use("/admin", adminRoute)
 dbConnect()

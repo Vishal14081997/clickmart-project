@@ -1,11 +1,16 @@
 import mongoose from "mongoose";
+import dns from "node:dns/promises";
 
-const dbConnect = async () => {
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI)
-        console.log("mongodb connected");
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("Database connected successfully");
+
     } catch (error) {
-        console.log("db error", error);
+        console.log("DB Error:", error);
     }
-}
-export default dbConnect;
+};
+
+export default connectDB;
